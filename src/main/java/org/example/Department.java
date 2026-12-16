@@ -8,14 +8,13 @@ import lombok.ToString;
 @ToString
 @EqualsAndHashCode
 @Getter
-@Setter
 /**
  * Class of Department
  * @author Vasilios Haralabopoulos
  */
 public class Department {
     private String departmentId;
-    private String departmentName;
+    @Setter private String departmentName;
 
     private static int nextId = 1;
 
