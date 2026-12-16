@@ -1,21 +1,37 @@
 package org.example;
 
-import lombok.ToString;
+import lombok.*;
 
 import java.util.List;
 import java.util.Random;
 
+@EqualsAndHashCode
+@Getter
 /**
  * Class of Assignment
  * @author Vasilios Haralabopoulos
  */
 public class Assignment {
     private String assignmentId;
-    private String assignmentName;
-    private double weight;
-    private List<Integer> scores;
+    @Setter private String assignmentName;
+    @Setter private double weight;
+    @Setter private List<Integer> scores;
 
     private static int nextId = 1;
+
+    public Assignment(String assignmentName, double weight, List<Integer> scores) {
+        this.assignmentId = String.format("%02d", nextId++);
+        this.assignmentName = assignmentName;
+        this.weight = weight;
+        this.scores = scores;
+    }
+
+    public Assignment(String assignmentName, double weight) {
+        this.assignmentId = String.format("%02d", nextId++);
+        this.assignmentName = assignmentName;
+        this.weight = weight;
+        this.scores = null;
+    }
 
     /**
      * Calculates the average grade of an assignment

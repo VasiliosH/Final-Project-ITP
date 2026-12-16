@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @EqualsAndHashCode
 @Getter
@@ -33,7 +34,7 @@ public class Student {
         this.gender = gender;
         this.address = address;
         this.department = department;
-        this.registeredCourses = new List<Course>();
+        this.registeredCourses = new ArrayList<>();
     }
 
     /**
@@ -43,18 +44,15 @@ public class Student {
      * @return False if course is already listed, True if the addition is successful
      */
     public boolean registerCourse(Course course) {
-        ArrayList<Course> registeredCourses = new ArrayList<>();
-
-        if (registeredCourses.get(course)) {
+        if (course == null || registeredCourses.contains(course)) {
             return false;
         }
 
         registeredCourses.add(course);
-        course.registeredStudent.add(this.studentId);
-        course.registeredStudent.add(this.studentName);
+        course.getRegisteredStudents().add(this);
 
-        for (int i = 0; i < course.getAssignments().size(); i++) {
-            course.getAssignments().get(i).getScores().add(null);
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().add(null);
         }
 
         return true;
@@ -67,15 +65,12 @@ public class Student {
      * @return False if course is not listed, True if the removing is successful
      */
     public boolean dropCourse(Course course) {
-        ArrayList<Course> registeredCourses = new ArrayList<>();
-
-        if (!registeredCourses.get(course)) {
+        if (!registeredCourses.contains(course)) {
             return false;
         }
 
         registeredCourses.remove(course);
-        course.registeredStudent.remove(this.studentId);
-        course.registeredStudent.remove(this.studentName);
+        course.getRegisteredStudents().remove(this);
 
         return true;
     }
@@ -94,17 +89,21 @@ public class Student {
 
     @Override
     /**
-     * Makes a student into a String, including all the different sections.
+     * Makes a student into a String, but only the Id, Name and Department of courses
      * @return The String version of student
      */
     public String toString() {
+        Course course = (Course) getRegisteredCourses();
+
         return "Student{" +
                 "studentId='" + studentId + '\'' +
                 ", studentName='" + studentName + '\'' +
                 ", gender=" + gender +
                 ", address=" + address +
                 ", department=" + department +
-                ", registeredCourses=" + registeredCourses +
+                ", registeredCoursesId=" + course.getCourseId() +
+                ", registeredCoursesName=" + course.getCourseName() +
+                ", registeredCoursesDepartment=" + course.getDepartment().getDepartmentName() +
                 '}';
     }
 }
