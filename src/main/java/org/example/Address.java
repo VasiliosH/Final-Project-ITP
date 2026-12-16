@@ -9,6 +9,10 @@ import lombok.ToString;
 @EqualsAndHashCode
 @Getter
 @Setter
+/**
+ * Class of Address
+ * @author Vasilios Haralabopoulos
+ */
 public class Address {
     private int streetNo;
     private String street;
@@ -20,6 +24,27 @@ public class Address {
         AB, BC, MB, NB, NL, NS, ON, PE, QC, SK, NT, NU, YT
     }
 
+    public Address(int streetNo, String street, String city, Province province, String postalCode) {
+        if (isPostalCodeValid(postalCode)) {
+            this.streetNo = streetNo;
+            this.street = street;
+            this.city = city;
+            this.province = province;
+            this.postalCode = postalCode;
+        } else {
+            this.streetNo = -1;
+            this.street = null;
+            this.city = null;
+            this.province = null;
+            this.postalCode = null;
+        }
+    }
+
+    /**
+     * Determines whether the inserted postal code is valid or not
+     * @param postalCode The inserted postal code
+     * @return Whether the postal code is valid or not
+     */
     public static boolean isPostalCodeValid(String postalCode) {
         boolean result = false;
 
@@ -38,21 +63,5 @@ public class Address {
             }
 
         return result;
-    }
-
-    public Address(int streetNo, String street, String city, Province province, String postalCode) {
-        if (isPostalCodeValid(postalCode)) {
-            this.streetNo = streetNo;
-            this.street = street;
-            this.city = city;
-            this.province = province;
-            this.postalCode = postalCode;
-        } else {
-            this.streetNo = -1;
-            this.street = null;
-            this.city = null;
-            this.province = null;
-            this.postalCode = null;
-        }
     }
 }
