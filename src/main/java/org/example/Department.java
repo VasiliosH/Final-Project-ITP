@@ -30,9 +30,15 @@ public class Department {
      * @return whether the name is valid or not
      */
     public static boolean isDepartmentNameValid(String departmentName) {
+        if (departmentName == null || departmentName.isEmpty()) {
+            return false;
+        }
+
         for (int i = 0; i < departmentName.length(); i++) {
-            if (!Character.isLetter(i) || departmentName.charAt(i) != ' ') {
-                return false;
+            if (!Character.isLetter(departmentName.charAt(i))) {
+                if (departmentName.charAt(i) != ' ') {
+                    return false;
+                }
             }
         }
         return true;
