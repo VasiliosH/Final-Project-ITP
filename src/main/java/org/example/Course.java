@@ -25,7 +25,7 @@ public class Course {
     private static int nextId = 1;
 
     public Course(String courseName, double credits, Department department, List<Assignment> assignments) {
-        this.courseId = String.format("%02d", nextId++);
+        this.courseId = String.format("C%s%02d", department.getDepartmentName(), nextId++);
         this.courseName = Util.toTitleCase(courseName);
         this.credits = credits;
         this.department = department;
@@ -35,14 +35,14 @@ public class Course {
 
     /**
      * Checks if the weights of all assignments is equal to 100% of the classes grades (isn't missing or overshooting)
-     * @return Whether the wights add to 100%
+     * @return Whether the weights add to 100%
      */
     public boolean isAssignmentWeightValid() {
         double total = 0;
         boolean result = false;
 
-        for (int i = 0; i < assignments.size(); i++) {
-            total += assignments.get(i).getWeight();
+        for (Assignment assignment : assignments) {
+            total += assignment.getWeight();
         }
 
         if (total == 100.0) {
