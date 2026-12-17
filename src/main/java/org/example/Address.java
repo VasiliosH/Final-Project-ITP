@@ -46,22 +46,23 @@ public class Address {
      * @return Whether the postal code is valid or not
      */
     public static boolean isPostalCodeValid(String postalCode) {
-        boolean result = false;
-
         if (postalCode == null || postalCode.length() != 6) {
-            result = false;
+            return false;
         }
-        for (int i = 0; i < 6; i++)
+
+        boolean result = true;
+
+        for (int i = 0; i < 6; i++) {
             if (i % 2 == 0) {
-                if (Character.isLetter(i)) {
-                    result = true;
+                if (!Character.isLetter(postalCode.charAt(i))) {
+                    result = false;
                 }
             } else {
-                if (Character.isDigit(i)) {
-                    result = true;
+                if (!Character.isDigit(postalCode.charAt(i))) {
+                    result = false;
                 }
             }
-
+        }
         return result;
     }
 }
